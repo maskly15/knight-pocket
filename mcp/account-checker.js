@@ -53,7 +53,7 @@ async function callApi(toolName, input, requestFactory, successCode, successMess
       : {
           status: "error",
           code: failureCode,
-          message: body?.error || "Request failed",
+          message: body?.message || body?.error || "Request failed",
           data: body?.data ?? null
         };
 
@@ -99,14 +99,17 @@ async function checkBalance(accountId) {
   );
 }
 
-async function listTransactions(type, limit) {
+async function listTransactions(type, page, pageSize) {
   const query = new URLSearchParams();
   if (type && TRANSACTION_TYPES.includes(type)) query.set("type", type);
-  if (typeof limit === "number" && Number.isFinite(limit)) query.set("limit", String(limit));
+  if (typeof page === "number" && Number.isFinite(page) && page > 0) query.set("page", String(page));
+  if (typeof pageSize === "number" && [20, 50, 100].includes(pageSize)) {
+    query.set("pageSize", String(pageSize));
+  }
   const suffix = query.toString() ? `?${query.toString()}` : "";
   return callApi(
     "list_transactions",
-    { type: type ?? null, limit: limit ?? null },
+    { type: type ?? null, page: page ?? null, pageSize: pageSize ?? null },
     () => ({
       url: `${APP_BASE_URL}/api/transactions${suffix}`,
       options: { method: "GET" }
@@ -240,12 +243,13 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "list_transactions",
-      description: "List transactions with optional type and limit",
+      description: "List transactions with optional type, page, and page size",
       inputSchema: {
         type: "object",
         properties: {
           type: { type: "string", enum: ["income", "expense"] },
-          limit: { type: "number" }
+          page: { type: "number" },
+          pageSize: { type: "number", enum: [20, 50, 100] }
         },
         additionalProperties: false
       }
@@ -362,7 +366,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   } else if (request.params.name === "check_balance") {
     result = await checkBalance(Number(args.accountId));
   } else if (request.params.name === "list_transactions") {
-    result = await listTransactions(args.type, args.limit);
+    result = await listTransactions(args.type, args.page, args.pageSize);
   } else if (request.params.name === "create_transaction") {
     result = await createTransaction(args);
   } else if (request.params.name === "update_transaction") {

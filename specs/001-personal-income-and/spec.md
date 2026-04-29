@@ -15,6 +15,14 @@
 - Q: What output format should MCP business tools return? → A: Standardize tool output as JSON: `status`, `code`, `message`, `data`.
 - Q: What observability requirement should MCP tools include? → A: Enable MCP audit logging to `logs/mcp.log` with tool name, summarized input/output, and execution time.
 
+### Session 2026-04-29 (Clarify Round 2)
+
+- Q: Which document is the source of truth when conflicts happen? → A: Prioritize `specs/001-personal-income-and/spec.md`.
+- Q: What is the primary local runtime mode? → A: Docker-first with `docker compose up --build`.
+- Q: Should transactions list use pagination in MVP? → A: Yes, support pagination with default page size 50 and selectable sizes 20/50/100.
+- Q: Should dashboard include advanced date-range picker in MVP? → A: No, keep summary cards and charts only.
+- Q: Should design allow semantic colors for income/expense? → A: No, apply strict Martin design policy (grayscale + soul-purple family only).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Record Daily Transactions (Priority: P1)
@@ -79,7 +87,7 @@ As a user, I can export current-month transactions as CSV so I can share or anal
 
 - **FR-001**: System MUST allow users to create, edit, and delete transactions with fields: type, amount, description, category, date, and optional note.
 - **FR-002**: System MUST validate all transaction and category payloads using Zod before database write.
-- **FR-003**: System MUST provide transaction listing with optional type filter (`income` or `expense`) and default limit 50.
+- **FR-003**: System MUST provide transaction listing with optional type filter (`income` or `expense`) and pagination support with default page size 50.
 - **FR-004**: System MUST provide category CRUD and reject deleting categories that have linked transactions.
 - **FR-005**: System MUST provide report API returning summary totals and grouped data for charts.
 - **FR-006**: System MUST provide CSV export endpoint for current-month transactions with headers `ID,Type,Amount,Description,Category,Date,Note`.
@@ -91,6 +99,7 @@ As a user, I can export current-month transactions as CSV so I can share or anal
 - **FR-012**: System MUST implement account-check MCP behavior through app API endpoints rather than direct database reads.
 - **FR-013**: MCP account-related tools MUST return standardized JSON with fields: `status`, `code`, `message`, `data`.
 - **FR-014**: System MUST write MCP audit logs to `logs/mcp.log`, including tool name, summarized input/output, and execution duration.
+- **FR-015**: System MUST provide transaction page-size options of 20, 50, and 100 items per page.
 
 ### Key Entities *(include if feature involves data)*
 

@@ -10,7 +10,13 @@ export function SummaryCards({
   balance: number;
 }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12 }}>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
+        gap: 16
+      }}
+    >
       <Card title="Income" value={formatVND(totalIncome)} />
       <Card title="Expense" value={formatVND(totalExpense)} />
       <Card title="Balance" value={formatVND(balance)} />
@@ -20,9 +26,11 @@ export function SummaryCards({
 
 function Card({ title, value }: { title: string; value: string }) {
   return (
-    <div style={{ background: "#fff", padding: 12, borderRadius: 8 }}>
-      <strong>{title}</strong>
-      <div>{value}</div>
+    <div className="card card--accent">
+      <h3 style={{ marginBottom: 8 }}>{title}</h3>
+      <div className="mono" style={{ fontSize: 18 }}>
+        {value}
+      </div>
     </div>
   );
 }

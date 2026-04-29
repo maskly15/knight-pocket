@@ -25,7 +25,7 @@ export function TransactionForm({ categories }: { categories: Category[] }) {
   }
 
   return (
-    <form action={onSubmit} style={{ display: "grid", gap: 8, maxWidth: 480 }}>
+    <form action={onSubmit} className="card card--accent" style={{ display: "grid", gap: 12, maxWidth: 560 }}>
       <select name="type" defaultValue="expense">
         <option value="income">Income</option>
         <option value="expense">Expense</option>
@@ -44,7 +44,11 @@ export function TransactionForm({ categories }: { categories: Category[] }) {
       </select>
       <input name="date" type="date" />
       <textarea name="note" placeholder="Note" />
-      <button type="submit">Save</button>
+      <div>
+        <button className="button-primary" type="submit">
+          Save
+        </button>
+      </div>
       <small>{status}</small>
     </form>
   );

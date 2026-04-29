@@ -29,7 +29,7 @@ export default function DashboardPage() {
   }));
 
   return (
-    <div style={{ display: "grid", gap: 12 }}>
+    <div className="page">
       <h1>Dashboard</h1>
       <SummaryCards
         totalIncome={summary.totalIncome ?? 0}

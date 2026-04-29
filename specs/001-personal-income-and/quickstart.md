@@ -21,7 +21,8 @@
 1. Create a category from Categories page.
 2. Create an income transaction and an expense transaction.
 3. Verify dashboard totals update.
-4. Export CSV and confirm headers:
+4. Verify transaction listing pagination works with page size options `20`, `50`, and `100` (default `50`).
+5. Export CSV and confirm headers:
    - `ID,Type,Amount,Description,Category,Date,Note`
 
 ## Troubleshooting

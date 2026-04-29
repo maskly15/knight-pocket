@@ -4,11 +4,11 @@ export function CategoryPieChart({
   points: Array<{ categoryName: string; total: number; percentage: number }>;
 }) {
   return (
-    <section style={{ background: "#fff", padding: 12, borderRadius: 8 }}>
+    <section className="card">
       <h3>Expense by Category</h3>
-      <ul>
+      <ul style={{ margin: "12px 0 0", paddingLeft: 18 }}>
         {points.map((p) => (
-          <li key={p.categoryName}>
+          <li key={p.categoryName} style={{ marginBottom: 6 }}>
             {p.categoryName}: {p.total} ({p.percentage.toFixed(1)}%)
           </li>
         ))}
