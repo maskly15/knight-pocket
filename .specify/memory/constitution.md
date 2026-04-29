@@ -1,50 +1,61 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# SpecKit Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Keep It Simple
+Build the smallest solution that works for personal income/expense tracking. Avoid features not required by the current scope.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Docker-First Local Run
+The default way to run SpecKit is Docker. A new contributor must be able to start the app with one command:
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+`docker compose up --build`
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+If a non-Docker workflow is added, Docker must still stay the primary documented path.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Single-App, Single-Database
+SpecKit is one Next.js app with one SQLite database file. Do not split into microservices for MVP.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### IV. Predictable API + Validation
+All API input must be validated with Zod. API routes must return consistent JSON shapes for success and errors.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### V. Safe, Maintainable Defaults
+Use TypeScript strict mode, Drizzle for database access, and clear file structure. Prefer readability over clever abstractions.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Technical Standards
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Required stack: Next.js 15 + TypeScript + SQLite + Drizzle + Zod.
+- Database file location: `./data/speckit.db`.
+- Do not hand-edit the SQLite file.
+- Default local runtime is containerized.
+- Environment values must be documented and have safe defaults.
+
+## Developer Workflow
+
+### Quick Start (Primary)
+1. Ensure Docker and Docker Compose are installed.
+2. Run: `docker compose up --build`
+3. App is available at `http://localhost:3000`
+
+### Database Workflow
+When schema changes:
+1. Update `lib/db/schema.ts`
+2. Generate migration
+3. Apply migration
+4. Re-seed if needed
+
+### Quality Gates
+Before merge:
+- App starts successfully in Docker.
+- Core flows work: create transaction, list transactions, export CSV.
+- Lint and type check pass.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the highest project rule set for engineering decisions. If any guide conflicts with this file, this constitution wins.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Amendments must:
+1. Be small and explicit.
+2. Include a reason.
+3. Keep local Docker run simple.
+
+**Version**: 1.0.0 | **Ratified**: 2026-04-29 | **Last Amended**: 2026-04-29

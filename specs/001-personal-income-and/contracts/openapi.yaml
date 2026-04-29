@@ -1,0 +1,206 @@
+openapi: 3.0.3
+info:
+  title: SpecKit API
+  version: 0.1.0
+  description: API contract for personal income and expense tracking MVP.
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/transactions:
+    get:
+      summary: List transactions
+      parameters:
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [income, expense]
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: Transactions list
+    post:
+      summary: Create transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionCreateInput"
+      responses:
+        "201":
+          description: Created
+        "400":
+          description: Validation error
+  /api/transactions/{id}:
+    put:
+      summary: Update transaction
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionUpdateInput"
+      responses:
+        "200":
+          description: Updated
+        "404":
+          description: Not found
+    delete:
+      summary: Delete transaction
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+  /api/categories:
+    get:
+      summary: List categories
+      parameters:
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [income, expense, both]
+      responses:
+        "200":
+          description: Categories list
+    post:
+      summary: Create category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "201":
+          description: Created
+  /api/categories/{id}:
+    put:
+      summary: Update category
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "200":
+          description: Updated
+    delete:
+      summary: Delete category
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "409":
+          description: Category has related transactions
+  /api/reports:
+    get:
+      summary: Get dashboard report data
+      parameters:
+        - in: query
+          name: period
+          schema:
+            type: string
+            enum: [day, week, month, year]
+      responses:
+        "200":
+          description: Report data
+  /api/export:
+    get:
+      summary: Export current month transactions as CSV
+      responses:
+        "200":
+          description: CSV file stream
+          content:
+            text/csv:
+              schema:
+                type: string
+
+components:
+  schemas:
+    TransactionCreateInput:
+      type: object
+      required: [type, amount, description, categoryId, date]
+      properties:
+        type:
+          type: string
+          enum: [income, expense]
+        amount:
+          type: number
+          exclusiveMinimum: 0
+        description:
+          type: string
+          minLength: 1
+          maxLength: 200
+        categoryId:
+          type: integer
+        date:
+          type: string
+          format: date
+        note:
+          type: string
+          maxLength: 500
+    TransactionUpdateInput:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [income, expense]
+        amount:
+          type: number
+          exclusiveMinimum: 0
+        description:
+          type: string
+          minLength: 1
+          maxLength: 200
+        categoryId:
+          type: integer
+        date:
+          type: string
+          format: date
+        note:
+          type: string
+          maxLength: 500
+    CategoryInput:
+      type: object
+      required: [name, type]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        type:
+          type: string
+          enum: [income, expense, both]
+        color:
+          type: string
+        icon:
+          type: string

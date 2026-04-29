@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "./data",
+        "./logs"
+      ]
+    },
+    "account-checker": {
+      "command": "node",
+      "args": [
+        "./mcp/account-checker.js"
+      ],
+      "env": {
+        "APP_BASE_URL": "http://localhost:3000"
+      }
+    }
+  }
+}
