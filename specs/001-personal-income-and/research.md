@@ -29,3 +29,18 @@
 - Decision: Prioritize unit tests for formatters/validators and integration tests for API route behavior.
 - Rationale: Provides high confidence on data integrity and user-critical flows with low maintenance overhead.
 - Alternatives considered: Full end-to-end suite from day one (higher cost and slower iteration).
+
+### Decision 7: Transactions pagination behavior
+- Decision: Implement pagination on transaction listing with default page size 50 and selectable page sizes 20/50/100.
+- Rationale: Matches clarified product requirement while preserving simple list performance for MVP-sized data.
+- Alternatives considered: Fixed non-paginated list limit 50 (insufficient flexibility), full infinite scroll (unnecessary complexity).
+
+### Decision 8: Dashboard MVP scope boundary
+- Decision: Keep dashboard limited to summary cards and charts in MVP; exclude date-range picker from current scope.
+- Rationale: Keeps implementation focused on core value and avoids additional query-state complexity.
+- Alternatives considered: Full date-range controls (deferred), multiple granular filters (out of scope).
+
+### Decision 9: Design system policy
+- Decision: Apply strict Martin design policy across UI (dark surfaces, grayscale + soul-purple accent only, no semantic red/green coding).
+- Rationale: Aligns implementation with selected design direction and avoids conflicting visual semantics.
+- Alternatives considered: Hybrid semantic color palette for income/expense (rejected to preserve design consistency).

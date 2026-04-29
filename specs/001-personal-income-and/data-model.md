@@ -57,6 +57,24 @@
 - `byPeriod` groups by selected report granularity
 - `byCategory` uses expense totals for pie chart display
 
+## Read Model: TransactionListPage
+
+### Query Inputs
+- `type` (optional enum: `income` | `expense`)
+- `page` (integer, optional, default `1`, minimum `1`)
+- `pageSize` (integer, required set: `20` | `50` | `100`, default `50`)
+
+### Response Fields
+- `data[]` transaction rows for current page
+- `meta.page` current page number
+- `meta.pageSize` selected page size
+- `meta.total` total records matching filter
+- `meta.totalPages` derived from `total` and `pageSize`
+
+### Derivation Rules
+- `offset = (page - 1) * pageSize`
+- `totalPages = ceil(total / pageSize)` with minimum `1` when total is `0`
+
 ## State Transitions
 
 ### Transaction

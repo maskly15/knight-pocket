@@ -7,7 +7,7 @@ export default async function NewTransactionPage() {
     name: string;
   }>;
   return (
-    <div style={{ display: "grid", gap: 12 }}>
+    <div className="page">
       <h1>New Transaction</h1>
       <TransactionForm categories={categories} />
     </div>

@@ -1,10 +1,10 @@
 export function ExpenseChart({ points }: { points: Array<{ label: string; income: number; expense: number }> }) {
   return (
-    <section style={{ background: "#fff", padding: 12, borderRadius: 8 }}>
+    <section className="card">
       <h3>Income vs Expense</h3>
-      <ul>
+      <ul style={{ margin: "12px 0 0", paddingLeft: 18 }}>
         {points.map((p) => (
-          <li key={p.label}>
+          <li key={p.label} className="mono" style={{ marginBottom: 6 }}>
             {p.label}: +{p.income} / -{p.expense}
           </li>
         ))}

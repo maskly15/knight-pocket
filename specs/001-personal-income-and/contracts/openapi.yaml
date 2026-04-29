@@ -16,13 +16,24 @@ paths:
             type: string
             enum: [income, expense]
         - in: query
-          name: limit
+          name: page
           schema:
             type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: pageSize
+          schema:
+            type: integer
+            enum: [20, 50, 100]
             default: 50
       responses:
         "200":
           description: Transactions list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactionListResponse"
     post:
       summary: Create transaction
       requestBody:
@@ -146,6 +157,47 @@ paths:
 
 components:
   schemas:
+    TransactionListResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/TransactionRow"
+        meta:
+          type: object
+          required: [page, pageSize, total, totalPages]
+          properties:
+            page:
+              type: integer
+            pageSize:
+              type: integer
+              enum: [20, 50, 100]
+            total:
+              type: integer
+            totalPages:
+              type: integer
+    TransactionRow:
+      type: object
+      required: [id, type, amount, description, categoryId, date]
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [income, expense]
+        amount:
+          type: number
+        description:
+          type: string
+        categoryId:
+          type: integer
+        date:
+          type: string
+          format: date
+        note:
+          type: string
     TransactionCreateInput:
       type: object
       required: [type, amount, description, categoryId, date]

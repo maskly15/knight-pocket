@@ -5,31 +5,31 @@
 
 ## Summary
 
-Build a Docker-first personal finance MVP in a single Next.js 15 + TypeScript codebase with SQLite storage. Deliver transaction/category CRUD, dashboard summaries, and monthly CSV export using Zod validation and Drizzle ORM.
+Deliver a Docker-first personal finance MVP in a single Next.js 15 + TypeScript application with SQLite persistence, covering transaction/category CRUD, dashboard summaries/charts, and CSV export. Implementation follows strict Martin design language and clarified pagination behavior (default 50, options 20/50/100).
 
 ## Technical Context
 
 **Language/Version**: TypeScript 5.x on Node.js 20 LTS  
-**Primary Dependencies**: Next.js 15, Drizzle ORM, better-sqlite3, Zod, Tailwind CSS, shadcn/ui, Recharts  
+**Primary Dependencies**: Next.js 15, Drizzle ORM, better-sqlite3, Zod, Recharts  
 **Storage**: SQLite file at `./data/speckit.db`  
-**Testing**: Vitest for unit tests, route-level integration checks via API handlers  
-**Target Platform**: Linux/macOS/Windows via Docker Desktop + Docker Compose  
+**Testing**: TypeScript checks + route/integration validation for core APIs  
+**Target Platform**: Linux/macOS/Windows local via Docker Desktop + Docker Compose  
 **Project Type**: Full-stack web application (single repository)  
-**Performance Goals**: Dashboard and transaction list responses under 300ms p95 for local MVP dataset (<50k rows)  
-**Constraints**: Docker-first local run, no authentication in MVP, strict TypeScript, no direct SQL unless required  
-**Scale/Scope**: Single-user local MVP, up to 50k transaction records
+**Performance Goals**: Local dashboard and transaction APIs under 300ms p95 for MVP dataset  
+**Constraints**: Docker-first run, strict TypeScript, Zod validation for all inputs, consistent API response shape  
+**Scale/Scope**: Single-user local MVP, up to 50k transaction records, transaction page size options 20/50/100
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-- Keep It Simple: PASS - focuses on essential CRUD, reporting, and export only.
-- Docker-First Local Run: PASS - `docker compose up --build` is the primary workflow.
-- Single-App, Single-Database: PASS - one Next.js app and one SQLite DB file.
-- Predictable API + Validation: PASS - all input validated with Zod; consistent success/error response format.
-- Safe Maintainable Defaults: PASS - strict TypeScript + Drizzle + clear feature-oriented file layout.
+- Keep It Simple: PASS - scope limited to essential CRUD/reporting/export + requested pagination.
+- Docker-First Local Run: PASS - `docker compose up --build` remains primary workflow.
+- Single-App, Single-Database: PASS - one Next.js app and one SQLite file.
+- Predictable API + Validation: PASS - Zod and consistent API response format required for all routes.
+- Safe Maintainable Defaults: PASS - strict TypeScript, Drizzle access pattern, feature-oriented structure.
 
-Post-Design Re-check: PASS (no constitutional violations introduced by Phase 1 artifacts).
+Post-Design Re-check: PASS (no constitutional violations introduced).
 
 ## Project Structure
 
@@ -77,24 +77,9 @@ lib/
 
 data/
 └── speckit.db
-
-tests/
-├── unit/
-└── integration/
 ```
 
-**Structure Decision**: Use a single Next.js app structure with App Router and colocated API routes. This directly matches constitution constraints and keeps operational complexity low for MVP.
-
-## Phase 0 Research Decisions
-
-Research outcomes are captured in `/specs/001-personal-income-and/research.md` and resolve all clarification points for runtime, validation strategy, API contract style, and Docker workflow.
-
-## Phase 1 Design Outputs
-
-- Data model defined in `/specs/001-personal-income-and/data-model.md`
-- API contract defined in `/specs/001-personal-income-and/contracts/openapi.yaml`
-- Developer runbook defined in `/specs/001-personal-income-and/quickstart.md`
-- Agent context updated in `.cursor/rules/specify-rules.mdc`
+**Structure Decision**: Single Next.js App Router codebase with co-located API routes and shared domain utilities to keep MVP delivery simple, testable, and aligned with constitution constraints.
 
 ## Complexity Tracking
 
